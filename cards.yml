@@ -1,5 +1,8 @@
 # 改这里就行 —— 保存后 Action 会自动重画卡片
 
+style: glass          # glass | arcade | paper | neon
+loading_more: true    # 末尾显示一张 “loading more” 的卡
+
 own_projects:
   - name: lux-code
     url: https://github.com/WeeeeeKdY/lux-code
