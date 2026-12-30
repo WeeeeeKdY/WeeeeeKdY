@@ -1,0 +1,17 @@
+# 改这里就行 —— 保存后 Action 会自动重画卡片
+
+own_projects:
+  - name: lux-code
+    url: https://github.com/WeeeeeKdY/lux-code
+    desc: a coding agent with its own engine, its own TUI, and a memory that outlives the session
+    badge: "★ 2"
+
+contributions:
+  - name: orca
+    url: https://github.com/stablyai/orca
+    desc: a fleet of coding bots on your own subscription
+    badge: "PR #89417"
+  - name: ACP
+    url: https://github.com/agentclientprotocol/python-sdk
+    desc: the Agent Client Protocol Python SDK
+    badge: "PR #92"
