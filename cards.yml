@@ -5,6 +5,20 @@
 style: arcade         # glass | arcade | paper | neon
 loading_more: true    # 末尾显示一张 “loading more” 的卡
 
+# 想自己配色就取消下面注释，改完 commit 即可（任何一项都能单独改）
+# theme:
+#   bg1: "#1B0B2E"        # 卡片左上角底色
+#   bg2: "#3A1150"        # 右下角底色
+#   name: "#FF8AD8"       # 项目名
+#   desc: "#D9B8FF"       # 描述
+#   accent: "#FF8AD8"     # 左边那根竖条
+#   badge_bg: "#FF8AD8"   # 角标底色
+#   badge_txt: "#1B0B2E"  # 角标文字
+#   stroke: "rgba(255,255,255,0.16)"
+#   font: pixel           # name 用像素字体：pixel | sans
+#   radius: 16
+
+
 own_projects:
   - name: lux-code
     url: https://github.com/WeeeeeKdY/lux-code

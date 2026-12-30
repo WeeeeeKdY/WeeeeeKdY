@@ -103,6 +103,18 @@ STYLES = {
 }
 
 
+_THEME = {}
+
+
+def _style(name):
+    """A preset with the yaml `theme:` block merged on top."""
+    st = dict(STYLES.get(name, STYLES["glass"]))
+    st.update({k: v for k, v in _THEME.items() if v is not None})
+    if "font" in st:                      # shorthand: font: pixel | sans
+        st["name_font"] = "pixel" if st["font"] == "pixel" else "name"
+    return st
+
+
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -131,7 +143,7 @@ def _defs(st):
   <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#5B8CFF"/><stop offset="1" stop-color="#A98BFF"/>
   </linearGradient>
-  <clipPath id="clip"><rect x="{X0}" y="0" width="{RW}" height="{CARD_H}" rx="{R}"/></clipPath>
+  <clipPath id="clip"><rect x="{X0}" y="0" width="{RW}" height="{CARD_H}" rx="{st.get("radius", R)}"/></clipPath>
 </defs>'''
 
 
@@ -146,7 +158,8 @@ def _rise(idx):
 
 
 def card_svg(name, desc, badge, idx=0, style="glass"):
-    st = STYLES.get(style, STYLES["glass"])
+    st = _style(style)
+    r = st.get("radius", R)
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          _defs(st), _rise(idx)]
 
@@ -154,10 +167,10 @@ def card_svg(name, desc, badge, idx=0, style="glass"):
         p.append('<g clip-path="url(#clip)">'
                  f'<rect x="{X0}" y="0" width="5" height="{CARD_H}" fill="{st["accent"]}" opacity="0.95"/></g>')
 
-    p.append(f'<rect x="{X0}" y="0" width="{RW}" height="{CARD_H}" rx="{R}" fill="url(#bg)"/>')
-    p.append(f'<rect x="{X0}" y="0" width="{RW}" height="{CARD_H}" rx="{R}" fill="url(#glass)"/>')
-    p.append(f'<rect x="{X0 + R}" y="0" width="{RW - 2 * R}" height="1" fill="url(#lip)"/>')
-    p.append(f'<rect x="{X0 + 0.5}" y="0.5" width="{RW - 1}" height="{CARD_H - 1}" rx="{R - 0.5}" '
+    p.append(f'<rect x="{X0}" y="0" width="{RW}" height="{CARD_H}" rx="{r}" fill="url(#bg)"/>')
+    p.append(f'<rect x="{X0}" y="0" width="{RW}" height="{CARD_H}" rx="{r}" fill="url(#glass)"/>')
+    p.append(f'<rect x="{X0 + r}" y="0" width="{RW - 2 * r}" height="1" fill="url(#lip)"/>')
+    p.append(f'<rect x="{X0 + 0.5}" y="0.5" width="{RW - 1}" height="{CARD_H - 1}" rx="{r - 0.5}" '
              f'fill="none" stroke="{st["stroke"]}" stroke-width="1"/>')
 
     label = name.upper() if st["upper"] else name
@@ -186,7 +199,8 @@ def card_svg(name, desc, badge, idx=0, style="glass"):
 
 def loading_svg(idx=0, style="glass"):
     """The trailing card: dashed outline, animated dots, a bar that keeps loading."""
-    st = STYLES.get(style, STYLES["glass"])
+    st = _style(style)
+    r = st.get("radius", R)
     dark = style != "paper"
     # theme-safe: these two read on GitHub's dark AND light backgrounds
     line = "rgba(124,143,199,0.45)" if dark else "rgba(120,96,40,0.45)"
@@ -194,7 +208,7 @@ def loading_svg(idx=0, style="glass"):
     txt = "#7C8FC7" if dark else "#8B7F63"
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          _defs(st), _rise(idx)]
-    p.append(f'<rect x="{X0 + 0.5}" y="0.5" width="{RW - 1}" height="{CARD_H - 1}" rx="{R - 0.5}" '
+    p.append(f'<rect x="{X0 + 0.5}" y="0.5" width="{RW - 1}" height="{CARD_H - 1}" rx="{r - 0.5}" '
              f'fill="none" stroke="{line}" stroke-width="1" stroke-dasharray="6 6"/>')
     p.append(F["desc"].text("loading more", 13.5, txt, X0 + 24, 40, tracking=0.2))
     for i in range(3):
@@ -211,8 +225,10 @@ def loading_svg(idx=0, style="glass"):
 
 
 def build(style=None):
+    global _THEME
     data = yaml.safe_load(open(os.path.join(ROOT, "cards.yml"), encoding="utf-8")) or {}
     style = style or data.get("style", "glass")
+    _THEME = dict(data.get("theme") or {})
     groups = [("OWN PROJECTS", data.get("own_projects") or []),
               ("CONTRIBUTIONS", data.get("contributions") or [])]
 
