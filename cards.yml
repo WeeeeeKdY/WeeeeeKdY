@@ -2,6 +2,7 @@
 #
 # 加一项 = 复制一个 - name / url / desc 三行；可选 badge
 
+mode: cards           # cards = 图片卡片 | text = 直接写 markdown 列表（不用图片）
 style: arcade         # glass | arcade | paper | neon
 loading_more: true    # 末尾显示一张 “loading more” 的卡
 

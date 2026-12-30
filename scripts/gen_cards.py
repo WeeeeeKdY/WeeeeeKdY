@@ -228,6 +228,7 @@ def build(style=None):
     global _THEME
     data = yaml.safe_load(open(os.path.join(ROOT, "cards.yml"), encoding="utf-8")) or {}
     style = style or data.get("style", "glass")
+    mode = (data.get("mode") or "cards").lower()
     _THEME = dict(data.get("theme") or {})
     groups = [("OWN PROJECTS", data.get("own_projects") or []),
               ("CONTRIBUTIONS", data.get("contributions") or [])]
@@ -238,26 +239,38 @@ def build(style=None):
             os.remove(os.path.join(CARDS, old))
 
     block, idx = [], 0
-    for title, entries in groups:
-        if not entries:
-            continue
-        block.append(f"\n**{title}**\n")
-        for e in entries:
-            s = slug(e["name"])
-            svg = card_svg(e["name"], e.get("desc", ""), e.get("badge", ""), idx, style)
-            open(os.path.join(CARDS, s + ".svg"), "w").write(svg)
-            alt = f'{e["name"]} — {e.get("desc", "")}'.replace('"', "&quot;")
-            block.append(f'<p align="center"><a href="{e["url"]}">'
-                         f'<img src="assets/cards/{s}.svg" width="{W}" alt="{alt}"></a></p>\n')
-            idx += 1
 
-    last = (data.get("contributions") or data.get("own_projects") or [None])[-1]
-    if data.get("loading_more", True) and last:
-        group = "contributions" if data.get("contributions") else "own_projects"
-        if not (group == "contributions" and not data.get("contributions")):
-            open(os.path.join(CARDS, "loading.svg"), "w").write(loading_svg(idx, style))
-            block.append(f'<p align="center"><img src="assets/cards/loading.svg" width="{W}" '
-                         f'alt="loading more"></p>\n')
+    if mode == "text":
+        # 不用图片：直接写一张 markdown 列表，照样能点、能选中
+        for title, entries in groups:
+            if not entries:
+                continue
+            block.append(f"\n**{title}**\n\n")
+            for e in entries:
+                badge = f' `{e["badge"]}`' if e.get("badge") else ""
+                block.append(f'- **[{e["name"]}]({e["url"]})**{badge} — {e.get("desc", "")}\n')
+            block.append("\n")
+    else:
+        for title, entries in groups:
+            if not entries:
+                continue
+            block.append(f"\n**{title}**\n")
+            for e in entries:
+                s = slug(e["name"])
+                svg = card_svg(e["name"], e.get("desc", ""), e.get("badge", ""), idx, style)
+                open(os.path.join(CARDS, s + ".svg"), "w").write(svg)
+                alt = f'{e["name"]} — {e.get("desc", "")}'.replace('"', "&quot;")
+                block.append(f'<p align="center"><a href="{e["url"]}">'
+                             f'<img src="assets/cards/{s}.svg" width="{W}" alt="{alt}"></a></p>\n')
+                idx += 1
+
+        last = (data.get("contributions") or data.get("own_projects") or [None])[-1]
+        if data.get("loading_more", True) and last:
+            group = "contributions" if data.get("contributions") else "own_projects"
+            if not (group == "contributions" and not data.get("contributions")):
+                open(os.path.join(CARDS, "loading.svg"), "w").write(loading_svg(idx, style))
+                block.append(f'<p align="center"><img src="assets/cards/loading.svg" width="{W}" '
+                             f'alt="loading more"></p>\n')
 
     text = open(README, encoding="utf-8").read()
     new, n = re.subn(r"<!-- cards:start -->.*?<!-- cards:end -->",
@@ -266,7 +279,7 @@ def build(style=None):
     if n:
         open(README, "w", encoding="utf-8").write(new)
         print("README cards block rewritten")
-    print("cards:", idx, "style:", style)
+    print("cards:", idx, "style:", style, "mode:", mode)
 
 
 if __name__ == "__main__":
