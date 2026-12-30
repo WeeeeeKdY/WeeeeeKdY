@@ -188,7 +188,9 @@ def loading_svg(idx=0, style="glass"):
     """The trailing card: dashed outline, animated dots, a bar that keeps loading."""
     st = STYLES.get(style, STYLES["glass"])
     dark = style != "paper"
-    line = "rgba(255,255,255,0.22)" if dark else "rgba(120,96,40,0.28)"
+    # theme-safe: these two read on GitHub's dark AND light backgrounds
+    line = "rgba(124,143,199,0.45)" if dark else "rgba(120,96,40,0.45)"
+    track = "rgba(124,143,199,0.18)" if dark else "rgba(120,96,40,0.14)"
     txt = "#7C8FC7" if dark else "#8B7F63"
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          _defs(st), _rise(idx)]
@@ -201,7 +203,7 @@ def loading_svg(idx=0, style="glass"):
                  f'begin="{i * 0.18}s" repeatCount="indefinite" calcMode="discrete"/></circle>')
     # progress bar along the bottom inside edge
     p.append('<g clip-path="url(#clip)">'
-             f'<rect x="{X0}" y="{CARD_H - 3}" width="{RW}" height="3" fill="rgba(255,255,255,0.06)"/>'
+             f'<rect x="{X0}" y="{CARD_H - 3}" width="{RW}" height="3" fill="{track}"/>'
              f'<rect x="{X0 - 240}" y="{CARD_H - 3}" width="240" height="3" fill="url(#bar)" opacity="0.9">'
              f'<animate attributeName="x" values="{X0 - 240};{X0 + RW}" dur="1.9s" repeatCount="indefinite"/></rect>')
     p.append("</g></g></svg>")
