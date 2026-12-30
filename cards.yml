@@ -1,6 +1,8 @@
-# 改这里就行 —— 保存后 Action 会自动重画卡片
+# 改这里就行：不管在网页上改还是本地改，commit 之后 Action 会自动重画卡片再提交回来
+#
+# 加一项 = 复制一个 - name / url / desc 三行；可选 badge
 
-style: glass          # glass | arcade | paper | neon
+style: arcade         # glass | arcade | paper | neon
 loading_more: true    # 末尾显示一张 “loading more” 的卡
 
 own_projects:
@@ -13,8 +15,9 @@ contributions:
   - name: orca
     url: https://github.com/stablyai/orca
     desc: a fleet of coding bots on your own subscription
-    badge: "PR #89417"
+    # badge: "PR #89417"
+
   - name: ACP
     url: https://github.com/agentclientprotocol/python-sdk
     desc: the Agent Client Protocol Python SDK
-    badge: "PR #92"
+    # badge: "PR #92"
