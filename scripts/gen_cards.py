@@ -224,6 +224,47 @@ def loading_svg(idx=0, style="glass"):
     return "".join(p)
 
 
+
+def md_block(mode, groups):
+    """非图片的几种写法，全靠 cards.yml 一份数据。"""
+    out = []
+    if mode == "quote":
+        for title, entries in groups:
+            if not entries:
+                continue
+            out.append(f"\n**{title}**\n\n")
+            for e in entries:
+                badge = f' `{e["badge"]}`' if e.get("badge") else ""
+                out.append(f'> **[{e["name"]}]({e["url"]})**{badge}<br>\n> {e.get("desc", "")}\n\n')
+    elif mode == "table":
+        for title, entries in groups:
+            if not entries:
+                continue
+            out.append(f"\n**{title}**\n\n| | |\n|:--|:--|\n")
+            for e in entries:
+                badge = f' `{e["badge"]}`' if e.get("badge") else ""
+                out.append(f'| **[{e["name"]}]({e["url"]})**{badge} | {e.get("desc", "")} |\n')
+            out.append("\n")
+    elif mode == "hud":
+        for i, (title, entries) in enumerate(groups, 1):
+            if not entries:
+                continue
+            out.append(f"\n## `{i}UP` — {title}\n\n")
+            for e in entries:
+                badge = f' `{e["badge"]}`' if e.get("badge") else ""
+                out.append(f'**[{e["name"]}]({e["url"]})**{badge} — {e.get("desc", "")}\n\n')
+    else:  # text
+        for title, entries in groups:
+            if not entries:
+                continue
+            out.append(f"\n**{title}**\n\n")
+            for e in entries:
+                badge = f' `{e["badge"]}`' if e.get("badge") else ""
+                out.append(f'- **[{e["name"]}]({e["url"]})**{badge} — {e.get("desc", "")}\n')
+            out.append("\n")
+    return "".join(out)
+
+
 def build(style=None):
     global _THEME
     data = yaml.safe_load(open(os.path.join(ROOT, "cards.yml"), encoding="utf-8")) or {}
@@ -240,16 +281,9 @@ def build(style=None):
 
     block, idx = [], 0
 
-    if mode == "text":
-        # 不用图片：直接写一张 markdown 列表，照样能点、能选中
-        for title, entries in groups:
-            if not entries:
-                continue
-            block.append(f"\n**{title}**\n\n")
-            for e in entries:
-                badge = f' `{e["badge"]}`' if e.get("badge") else ""
-                block.append(f'- **[{e["name"]}]({e["url"]})**{badge} — {e.get("desc", "")}\n')
-            block.append("\n")
+    if mode != "cards":
+        # 不用图片：table / quote / hud / text 都是纯 markdown，照样能点
+        block.append(md_block(mode, groups))
     else:
         for title, entries in groups:
             if not entries:
