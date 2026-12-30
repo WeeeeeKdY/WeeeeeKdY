@@ -1,26 +1,18 @@
 <p align="center">
-  <img src="assets/title-screen.svg" width="880" alt="WeeeeeKdY — an 8-bit title screen: Space Invaders overhead, a Mario question block, and a Minecraft creeper on the ground next to a cat with a glass of milk">
+  <img src="assets/title-screen.svg?v=2" width="880" alt="WeeeeeKdY — an 8-bit title screen: Space Invaders overhead, a Mario question block and a Minecraft grass floor, a cat with a glass of milk">
+  <img src="assets/stage-select.svg" width="880" alt="Stage select — 1-1 lux-code · 1-2 lyu-code · 1-3 catpaw-relay · 1-4 paseo-lux · 1-5 monstereat-web · 1-6 life-sim">
 </p>
 
-```console
-$ whoami
-WeeeeeKdY — crazy cat with a glass of milk · 10-year MC veteran
+<p align="center">
+  <a href="https://github.com/WeeeeeKdY/lux-code"><b>lux-code</b></a> ·
+  <a href="https://github.com/WeeeeeKdY/lyu-code">lyu-code</a> ·
+  <a href="https://github.com/WeeeeeKdY/catpaw-relay">catpaw-relay</a> ·
+  <a href="https://github.com/WeeeeeKdY/paseo-lux">paseo-lux</a> ·
+  <a href="https://github.com/WeeeeeKdY/monstereat-web">monstereat-web</a> ·
+  <a href="https://github.com/WeeeeeKdY/life-sim">life-sim</a>
+</p>
 
-$ cat now.txt
-building Lux — a coding agent with its own engine, its own TUI,
-and a memory that outlives the session
-
-$ ls ~/projects
-lux-code  lyu-code  paseo-lux  catpaw-relay  monstereat-web  life-sim
-```
-
-- [`$ ./lux-code`](https://github.com/WeeeeeKdY/lux-code) — a minimal coding agent built on Pi · ★ 2
-- [`$ ./lyu-code`](https://github.com/WeeeeeKdY/lyu-code) — same engine, extensions à la carte. no middle layer
-- [`$ ./catpaw-relay`](https://github.com/WeeeeeKdY/catpaw-relay) — CatPaw IDE models behind the standard Anthropic Messages API
-- [`$ ./paseo-lux`](https://github.com/WeeeeeKdY/paseo-lux) — Lux as an agent provider plugin for Paseo
-- [`$ ./monstereat-web`](https://github.com/WeeeeeKdY/monstereat-web) — 贪吃小怪物 · Unity WebGL, rebuilt to run offline in a tab · [play ↗](https://weeeeekdy.github.io/monstereat-web/)
-- [`$ ./life-sim`](https://github.com/WeeeeeKdY/life-sim) — 人生重开模拟器 · a text life simulator, zero dependencies, zero build · [play ↗](https://weeeeekdy.github.io/life-sim/)
-
-```console
-$ exit
-```
+<p align="center">
+  <sub>currently building <b>Lux</b> — a coding agent with its own engine, its own TUI, and a memory that outlives the session</sub><br>
+  <sub>play in a browser: <a href="https://weeeeekdy.github.io/life-sim/">life-sim</a> · <a href="https://weeeeekdy.github.io/monstereat-web/">monstereat-web</a></sub>
+</p>
