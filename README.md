@@ -9,20 +9,8 @@
 
 **CONTRIBUTION**
 
-> **[orca](https://github.com/stablyai/orca)** `PR #89417`<br>
+> **[orca](https://github.com/stablyai/orca)** <br>
 > a fleet of coding bots on your own subscription
 
-> **[ACP](https://github.com/agentclientprotocol/python-sdk)** `PR #92`<br>
+> **[ACP](https://github.com/agentclientprotocol/python-sdk)** <br>
 > the Agent Client Protocol Python SDK
-
-<p align="center">
-  <sub>play in a browser: <a href="https://weeeeekdy.github.io/life-sim/">life-sim</a> ·
-  <a href="https://weeeeekdy.github.io/monstereat-web/">monstereat-web</a></sub>
-</p>
-
-<!--
-  直接改这里就行，加一张卡片 = 加两行：
-
-  > **[名字](仓库链接)** `★ 2`<br>
-  > 一句话说明
--->
