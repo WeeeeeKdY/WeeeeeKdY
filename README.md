@@ -2,14 +2,14 @@
   <img src="assets/title-screen.svg?v=2" width="880" alt="WeeeeeKdY — an 8-bit title screen: Space Invaders overhead, a Mario question block and a Minecraft grass floor, a cat with a glass of milk">
 </p>
 
-<p align="center"><sub><b>OWN PROJECT</b></sub></p>
+<p align="center"><b>OWN PROJECT</b></p>
 
 <p align="center">
   <a href="https://github.com/WeeeeeKdY/lux-code"><b>lux-code</b></a> —
   a coding agent with its own engine, its own TUI, and a memory that outlives the session · ★ 2
 </p>
 
-<p align="center"><sub><b>CONTRIBUTION</b></sub></p>
+<p align="center"><b>CONTRIBUTION</b></p>
 
 <p align="center">
   <a href="https://github.com/stablyai/orca"><b>orca</b></a> — a fleet of coding bots on your own subscription
